@@ -1,0 +1,56 @@
+# Checks this repository on every push and pull request: the release script, the workflows, the issue forms and
+# the label list must be valid. It only reads – it never creates, changes or publishes releases.
+name: Repository prüfen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Release-Skript (Syntax)
+        run: node --check scripts/pruefe-release.mjs
+
+      - name: Workflows, Issue-Formulare und Labels (YAML/JSON)
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          import yaml
+          bad = 0
+          for f in sorted(glob.glob(".github/**/*.yml", recursive=True) + glob.glob(".github/**/*.yaml", recursive=True)):
+              try:
+                  yaml.safe_load(open(f, encoding="utf-8"))
+                  print("ok  ", f)
+              except Exception as e:
+                  print(f"::error file={f}::{e}"); bad += 1
+          labels = json.load(open(".github/labels.json", encoding="utf-8"))
+          names = [l["name"] for l in labels]
+          if len(names) != len(set(names)):
+              print("::error file=.github/labels.json::duplicate label names"); bad += 1
+          for f in glob.glob(".github/ISSUE_TEMPLATE/*.yml"):
+              form = yaml.safe_load(open(f, encoding="utf-8"))
+              for l in (form or {}).get("labels", []) if isinstance(form, dict) else []:
+                  if l not in names:
+                      print(f"::error file={f}::label '{l}' is not in .github/labels.json"); bad += 1
+          print("ok   .github/labels.json", len(names), "labels")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Keine JARs, Schlüssel oder .env im Repository
+        run: |
+          found=$(git ls-files | grep -Ei '\.jar$|(^|/)\.env$|\.pem$|\.key$|(^|/)id_rsa' || true)
+          if [ -n "$found" ]; then echo "::error::Diese Dateien gehören nicht ins Repository:"; echo "$found"; exit 1; fi
+          echo "ok – keine JARs, Schlüssel oder .env-Dateien"

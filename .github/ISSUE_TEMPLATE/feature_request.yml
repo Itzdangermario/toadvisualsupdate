@@ -1,0 +1,46 @@
+name: ✨ Feature request / Neue Funktion
+description: Suggest something new for Toad's Visuals.
+title: "[Feature] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New features are only planned after the owner approved them (label **approved**).
+        Toad's Visuals stays **client-side, visual and fair** – no cheats, nothing that gives an unfair advantage,
+        and casino games use virtual points only. Deutsch ist auch okay.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should it do? How would you use it?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: Which problem does it solve, and for whom (PvP, creators, streamers, everyone …)?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: ["Main menu", "Textures / packs", "PvP visuals", "HUD / crosshair", "Cosmetics", "Extras / QoL", "Creator / streamer tools", "Other"]
+    validations:
+      required: true
+  - type: textarea
+    id: inspiration
+    attributes:
+      label: Similar things in other mods (optional)
+      description: If another mod has something similar, name it – the owner decides if and how it fits.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It is client-side and does not give an unfair advantage on servers.
+          required: true
+        - label: I searched the issues and this was not suggested yet.
+          required: true

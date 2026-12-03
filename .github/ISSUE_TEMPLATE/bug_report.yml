@@ -1,0 +1,64 @@
+name: 🐛 Bug report / Fehler
+description: Something in Toad's Visuals does not work, or the game crashes.
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [open issues](https://github.com/Itzdangermario/toadvisualsupdate/issues) first.
+        **Never post passwords, tokens or launcher files.** Upload logs to https://mclo.gs (it hides tokens) and paste the link.
+        Deutsch ist auch okay.
+  - type: input
+    id: tv-version
+    attributes:
+      label: Toad's Visuals version
+      description: Settings → General, or the file name (e.g. ToadsVisuals-3.0.0+1.21.11.jar)
+      placeholder: "3.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: mc-version
+    attributes:
+      label: Minecraft version
+      options: ["1.21.8", "1.21.9", "1.21.10", "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"]
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Where did you download it?
+      options: ["Update Center / GitHub release", "Modrinth", "Discord download channel", "Other"]
+    validations:
+      required: true
+  - type: dropdown
+    id: crash
+    attributes:
+      label: Does the game crash?
+      options: ["No", "Yes – at start", "Yes – in the main menu", "Yes – in a world / on a server"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what happened, and what did you expect?
+      placeholder: "1. Open Toad's Visuals with Right Shift\n2. Click …\n3. …"
+    validations:
+      required: true
+  - type: input
+    id: log
+    attributes:
+      label: Log or crash report (mclo.gs link)
+      description: "logs/latest.log or the newest file in crash-reports/ – uploaded to https://mclo.gs"
+      placeholder: "https://mclo.gs/…"
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods and launcher
+      description: Your other mods (a list or screenshot is fine) and the launcher (official, Prism, Modrinth App …).
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
+      description: Drag pictures or videos in here.
