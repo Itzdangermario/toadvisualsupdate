@@ -1,0 +1,20 @@
+[
+  { "name": "bug", "color": "d73a4a", "description": "Something does not work as it should" },
+  { "name": "crash", "color": "b60205", "description": "The game crashes or does not start" },
+  { "name": "enhancement", "color": "a2eeef", "description": "A new feature" },
+  { "name": "improvement", "color": "0e8a16", "description": "Make an existing feature better, faster or easier" },
+  { "name": "performance", "color": "fbca04", "description": "FPS, memory, CPU or start time" },
+  { "name": "ui", "color": "c5def5", "description": "Menus, screens and texts on screen" },
+  { "name": "translation", "color": "bfdadc", "description": "Texts in other languages" },
+  { "name": "modrinth", "color": "1bd96a", "description": "Modrinth build, page or review" },
+  { "name": "release", "color": "5319e7", "description": "Release process, Update Center, workflows" },
+  { "name": "documentation", "color": "0075ca", "description": "README, CLAUDE.md, changelog, roadmap" },
+  { "name": "mc-1.21.x", "color": "ededed", "description": "Only Minecraft 1.21.8 – 1.21.11" },
+  { "name": "mc-26.x", "color": "ededed", "description": "Only Minecraft 26.1 – 26.3" },
+  { "name": "needs-triage", "color": "e4e669", "description": "New – not looked at yet" },
+  { "name": "approved", "color": "0e8a16", "description": "The owner approved it for a release" },
+  { "name": "needs-info", "color": "d876e3", "description": "Waiting for more information (log, version, steps)" },
+  { "name": "duplicate", "color": "cfd3d7", "description": "Already reported" },
+  { "name": "wontfix", "color": "ffffff", "description": "Will not be done" },
+  { "name": "question", "color": "d876e3", "description": "A question, not a bug" }
+]

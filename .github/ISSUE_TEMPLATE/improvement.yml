@@ -1,0 +1,37 @@
+name: 🔧 Improvement / Verbesserung
+description: Make an existing feature better, faster, clearer or easier to use.
+title: "[Improvement] "
+labels: ["improvement", "needs-triage"]
+body:
+  - type: input
+    id: feature
+    attributes:
+      label: Which feature?
+      description: Name of the page, extra or module (e.g. Crosshair Studio, Auto-HUD, cinematic main menu)
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How it is now
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: How it should be
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of improvement
+      multiple: true
+      options: ["Performance / FPS", "Look / UI", "Easier to use", "Texts / translation", "Compatibility with another mod", "Other"]
+    validations:
+      required: true
+  - type: input
+    id: mc-version
+    attributes:
+      label: Minecraft version (if it matters)
+      placeholder: "1.21.11"

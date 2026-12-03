@@ -1,0 +1,46 @@
+# Creates the issue labels from .github/labels.json and the "V3.5" milestone. Start it by hand once
+# (Actions → Labels einrichten → Run workflow). It only ADDS what is missing and updates colours/descriptions of
+# these labels – it never deletes labels, issues or milestones and never touches releases.
+name: Labels einrichten
+
+on:
+  workflow_dispatch:
+    inputs:
+      milestone:
+        description: "Meilenstein, der angelegt wird (leer = keiner)"
+        required: false
+        default: "V3.5"
+        type: string
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Labels anlegen / aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -c '.[]' .github/labels.json | while read -r l; do
+            name=$(echo "$l" | jq -r .name); color=$(echo "$l" | jq -r .color); desc=$(echo "$l" | jq -r .description)
+            gh label create "$name" --color "$color" --description "$desc" --force
+          done
+
+      - name: Meilenstein anlegen (falls noch nicht da)
+        if: inputs.milestone != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MILESTONE: ${{ inputs.milestone }}
+        run: |
+          if gh api "repos/${{ github.repository }}/milestones?state=all&per_page=100" --jq '.[].title' | grep -Fxq "$MILESTONE"; then
+            echo "Meilenstein \"$MILESTONE\" gibt es schon."
+          else
+            gh api "repos/${{ github.repository }}/milestones" -f title="$MILESTONE" \
+              -f description="Toad's Visuals $MILESTONE – siehe docs/ROADMAP-3.5.md" >/dev/null
+            echo "Meilenstein \"$MILESTONE\" angelegt."
+          fi
